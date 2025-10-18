@@ -1,0 +1,30 @@
+{
+  "name": "snaplock",
+  "module": "src/index.ts",
+  "type": "module",
+  "version": "1.0.0",
+  "description": "CLI tool for SNAP card freeze/unfreeze automation",
+  "bin": {
+    "snaplock": "./src/index.ts"
+  },
+  "private": true,
+  "devDependencies": {
+    "@types/bun": "latest",
+    "@types/node": "^24.7.1"
+  },
+  "peerDependencies": {
+    "typescript": "^5"
+  },
+  "dependencies": {
+    "@dotenvx/dotenvx": "^1.51.0",
+    "commander": "^14.0.1",
+    "playwright": "^1.56.0"
+  },
+  "scripts": {
+    "freeze": "dotenvx run -- bun run src/index.ts freeze",
+    "unfreeze": "dotenvx run -- bun run src/index.ts unfreeze",
+    "status": "dotenvx run -- bun run src/index.ts status",
+    "cli": "dotenvx run -- bun run src/index.ts",
+    "debug": "dotenvx run -- bun run debug-login.ts"
+  }
+}
